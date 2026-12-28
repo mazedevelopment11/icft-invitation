@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لینکی بانگهێشت</title>
+<style>@font-face{font-family:NRT;src:url(assets/nrt.ttf)}*{box-sizing:border-box}body{font:18px/1.7 NRT,Tahoma,sans-serif;background:#fcfcfc;color:#3b3a38;max-width:460px;margin:0 auto;padding:32px 22px}img{width:230px;display:block;margin:0 auto 34px}label{display:block;margin-bottom:8px}input,output{display:block;width:100%;font:inherit;padding:12px 14px;border:1px solid #b9a88f;border-radius:10px;background:#fff}output{direction:ltr;text-align:left;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;margin:16px 0;border-color:#e3ddd4}button{font:inherit;color:#fff;background:#80623c;border:0;border-radius:10px;min-height:52px;width:100%;cursor:pointer}:focus-visible{outline:3px solid #a98a63;outline-offset:2px}</style></head>
+<body><img src="assets/logo.webp" alt="ICFT">
+<label for="n">ناوی میوان</label><input id="n" autocomplete="off" maxlength="70">
+<output id="o" for="n"></output><button id="b" type="button">کۆپیکردنی لینک</button>
+<script>
+const n=document.getElementById('n'),o=document.getElementById('o'),b=document.getElementById('b');
+const make=()=>{const u=new URL('./',location.href);u.hash='';const v=n.value.trim();o.textContent=u.href+(v?'#'+encodeURIComponent(v.replace(/\s+/g,'_')):'')};
+n.oninput=make;make();
+b.onclick=async()=>{try{await navigator.clipboard.writeText(o.textContent);b.textContent='کۆپی کرا';setTimeout(()=>b.textContent='کۆپیکردنی لینک',1600)}catch{getSelection().selectAllChildren(o)}};
+</script></body></html>
